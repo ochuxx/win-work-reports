@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -27,8 +27,8 @@ def _(mo):
 
 @app.cell
 def _(pl):
-    df_sep = pl.read_parquet('./win-work-reports/streaming_data/LIVE_2026-05.parquet')
-    df_oct = pl.read_parquet('./win-work-reports/streaming_data/LIVE_2026-06.parquet')
+    df_sep = pl.read_parquet('./win-work-reports/streaming_data/LIVE_2026-10.parquet')
+    df_oct = pl.read_parquet('./win-work-reports/streaming_data/LIVE_2026-11.parquet')
     return df_oct, df_sep
 
 
@@ -110,10 +110,10 @@ def _(dt):
         # 'WIN PLAY EVENTOS 1',
         #'WIN PLAY EVENTOS 2',
         # 'WIN PLAY EVENTOS 3',
-        'WIN PLAY EVENTOS 4',
-        'WIN PLAY EVENTOS 5',
-        'WIN PLAY EVENTOS 6',
-        'WIN PLAY EVENTOS 7',
+        #'WIN PLAY EVENTOS 4',
+        #'WIN PLAY EVENTOS 5',
+        #'WIN PLAY EVENTOS 6',
+        #'WIN PLAY EVENTOS 7',
         # 'WIN PLAY EVENTOS 8',
         #'WIN PLAY EVENTOS 9',
     ]
@@ -124,9 +124,9 @@ def _(dt):
     DATE_REPORT_END = dt.date(2026, 5, 3)
 
     # Activar para restringir el reporte a una franja horaria en cada día del rango.
-    IS_HOUR = True
+    IS_HOUR = False
     TIME_REPORT_MIN = dt.time(12, 0)     # Hora militar HH:MM
-    TIME_REPORT_MAX = dt.time(17, 45, 0) # Hora militar HH:MM:SS
+    TIME_REPORT_MAX = dt.time(20, 0, 0) # Hora militar HH:MM:SS
     return (
         DATE_REPORT_END,
         DATE_REPORT_INI,
