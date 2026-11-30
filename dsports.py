@@ -104,24 +104,24 @@ def _(dt):
         'WIN AUDIO',
         'WIN SPORTS',
         'WIN+FUTBOL',
-        # 'DSPORTS',
-        # 'DSPORTS 2',
-        # 'TYC',
+        'DSPORTS',
+        'DSPORTS 2',
+        'TYC',
         # 'WIN PLAY EVENTOS 1',
         #'WIN PLAY EVENTOS 2',
-        # 'WIN PLAY EVENTOS 3',
+        'WIN PLAY EVENTOS 3',
         #'WIN PLAY EVENTOS 4',
         #'WIN PLAY EVENTOS 5',
         #'WIN PLAY EVENTOS 6',
         #'WIN PLAY EVENTOS 7',
         # 'WIN PLAY EVENTOS 8',
-        #'WIN PLAY EVENTOS 9',
+        'WIN PLAY EVENTOS 9',
     ]
 
     # Constantes -> Cambios manuales
     # Afecta también a la concurrencia de reproducción
-    DATE_REPORT_INI = dt.date(2026, 5, 3)
-    DATE_REPORT_END = dt.date(2026, 5, 3)
+    DATE_REPORT_INI = dt.date(2026, 11, 23)
+    DATE_REPORT_END = dt.date(2026, 11, 29)
 
     # Activar para restringir el reporte a una franja horaria en cada día del rango.
     IS_HOUR = False
@@ -474,7 +474,8 @@ def _(mo):
     mo.md(r"""
     Reescalación a valores reales repartidos por señales según su porcentaje.
 
-    (**Aquí se puede descargar la información de visualizaciones por señales en días**)
+    (La información de visualizaciones por señales en días se descarga con el botón
+    **Descargar visualizaciones escaladas por día** de la sección **Descarga de gráficas**, al final)
     """)
     return
 
@@ -1177,12 +1178,13 @@ def _(mo):
     mo.md(r"""
     ## Descarga de gráficas
 
-    Dos botones para bajar un PNG (200 dpi, fondo blanco) de cada gráfico del reporte:
+    Botones para bajar los elementos del reporte:
 
-    - **Comparación señales**: el Gráfico 1, con una fila por cada señal seleccionada en `SIGNALS` y su tarjeta KPI de vistas totales.
-    - **Concurrencia apilada**: el Gráfico 2, concurrencia total segmentada por las señales seleccionadas.
+    - **Comparación señales** (PNG, 200 dpi, fondo blanco): el Gráfico 1, con una fila por cada señal seleccionada en `SIGNALS` y su tarjeta KPI de vistas totales.
+    - **Concurrencia apilada** (PNG, 200 dpi, fondo blanco): el Gráfico 2, concurrencia total segmentada por las señales seleccionadas.
+    - **Descargar visualizaciones escaladas por día** (CSV): la tabla de visualizaciones reescaladas por señal y día.
 
-    Los PNG se reconstruyen con los mismos datos del notebook y se actualizan al cambiar `SIGNALS` y reejecutar el análisis.
+    Los PNG y el CSV se reconstruyen con los mismos datos del notebook y se actualizan al cambiar `SIGNALS` y reejecutar el análisis.
     """)
     return
 
@@ -1349,12 +1351,13 @@ def _(
     DATE_REPORT_INI,
     SENALES_SERIES,
     build_figura_comparacion,
+    df_views_scaler,
     figura_a_png_bytes,
     mo,
     plot_concurrencia_multi_senal,
 ):
     _periodo = mo.md(
-        f'PNG del reporte: **{DATE_REPORT_INI:%d/%m/%Y} – {DATE_REPORT_END:%d/%m/%Y}**'
+        f'Descargas del reporte: **{DATE_REPORT_INI:%d/%m/%Y} – {DATE_REPORT_END:%d/%m/%Y}**'
     )
     _sufijo = f'{DATE_REPORT_INI:%Y%m%d}-{DATE_REPORT_END:%Y%m%d}'
 
@@ -1382,9 +1385,17 @@ def _(
         label='Concurrencia apilada',
     )
 
+    # Visualizaciones escaladas por día y señal: mismo dato que la tabla del reescalado.
+    btn_visualizaciones = mo.download(
+        df_views_scaler.write_csv().encode('utf-8'),
+        filename=f'visualizaciones_escaladas_por_dia_{_sufijo}.csv',
+        mimetype='text/csv',
+        label='Descargar visualizaciones escaladas por día',
+    )
+
     mo.vstack([
         _periodo,
-        mo.hstack([btn_comparacion, btn_apilada], gap=1),
+        mo.hstack([btn_comparacion, btn_apilada, btn_visualizaciones], gap=1),
     ])
     return
 
