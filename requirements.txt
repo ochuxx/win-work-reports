@@ -6,3 +6,4 @@ pydantic_ai
 plotly
 openpyxl
 matplotlib
+pip-audit
